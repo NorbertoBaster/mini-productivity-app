@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productivity App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="app">
+    <header class="app-header">
+      <h1>My Tasks</h1>
+      <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <section class="task-input">
+      <input
+        id="taskTitle"
+        type="text"
+        placeholder="What needs to be done?"
+        aria-label="Task title"
+      />
+      <select id="taskPriority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input id="taskDueDate" type="date" />
+      <button id="addTaskBtn">Add</button>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="active">Active</button>
+        <button data-filter="completed">Completed</button>
+      </div>
+      <select id="sortSelect" aria-label="Sort tasks">
+  <option value="created">Sort: Created</option>
+  <option value="dueDate">Sort: Due Date</option>
+  <option value="priority">Sort: Priority</option>
+</select>
+    </section>
+
+    <ul id="taskList" aria-live="polite"></ul>
+
+    <footer class="stats">
+      <span id="taskCount">0 tasks</span>
+    </footer>
+    <div class="progress-container" aria-label="Task completion progress">
+  <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

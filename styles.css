@@ -1,0 +1,263 @@
+/* ==============================
+   THEME VARIABLES
+   ============================== */
+:root {
+  --bg: #f9f9f9;
+  --text: #222;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+
+  --low: #16a34a;
+  --medium: #ca8a04;
+  --high: #dc2626;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --border: #334155;
+  --primary: #818cf8;
+}
+
+/* ==============================
+   BASE
+   ============================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==============================
+   APP LAYOUT
+   ============================== */
+.app {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header h1 {
+  margin: 0;
+}
+
+#themeToggle {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* ==============================
+   TASK INPUT
+   ============================== */
+.task-input {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.task-input input,
+.task-input select,
+.task-input button {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.task-input button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.task-input button:hover {
+  opacity: 0.9;
+}
+
+/* ==============================
+   FILTERS
+   ============================== */
+.controls {
+  margin-bottom: 1rem;
+}
+
+.filters button {
+  margin-right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.filters .active {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ==============================
+   TASK LIST
+   ============================== */
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px;
+  transition: background 0.25s ease;
+}
+
+.task.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* PRIORITY INDICATORS */
+.priority-low {
+  border-left: 4px solid var(--low);
+}
+
+.priority-medium {
+  border-left: 4px solid var(--medium);
+}
+
+.priority-high {
+  border-left: 4px solid var(--high);
+}
+
+/* OVERDUE */
+.task.overdue {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+/* ==============================
+   TASK CONTENT
+   ============================== */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-left input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.task-title {
+  cursor: pointer;
+}
+
+/* INLINE EDITING */
+.edit-input {
+  font-size: 1rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* DUE DATE */
+.due-date {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.overdue-date {
+  color: var(--high);
+  font-weight: 600;
+}
+
+/* ==============================
+   ACTIONS
+   ============================== */
+.task button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.task button:hover {
+  color: var(--high);
+}
+
+/* ==============================
+   STATS
+   ============================== */
+.stats {
+  margin-top: 1rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 480px) {
+  .task-input {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background: var(--border);
+  border-radius: 6px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+.progress-bar {
+  background: linear-gradient(to right, var(--low), var(--medium), var(--high));
+}
+.progress-bar:hover::after {
+  content: attr(aria-valuenow) "% complete";
+  position: absolute;
+  margin-top: -1.5rem;
+  font-size: 0.75rem;
+  color: var(--text);
+}
